@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Select Your Pet</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .card-container {
+            width: 280px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin: auto;
+            margin-top: 100px;
+        }
+
+        .heading {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .select-box {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid #90caf9;
+            margin-bottom: 20px;
+        }
+
+        .pet-img {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+        <h1 class="heading">Select your Pet</h1>
+
+        <select id="petSelect" class="select-box">
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="parrot">Parrot</option>
+            <option value="spider">Spider</option>
+            <option value="rabbit">Rabbit</option>
+        </select>
+
+        <img id="petImg"
+            src="https://d1tgh8fmlzexmh.cloudfront.net/ccbp-dynamic-webapps/rabbit-img.png"
+            class="pet-img"
+            alt="pet" />
+    </div>
+
+    <script>
+        let petsImageUrls = {
+            dog: "https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/select-your-pet-dog-img.png",
+            cat: "https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/select-your-pet-cat-img.png",
+            parrot: "https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/select-your-pet-parrot-img.png",
+            spider: "https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/select-your-pet-spider-img.png",
+            rabbit: "https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/select-your-pet-rabbit-img.png"
+        };
+
+        let petSelectEl = document.getElementById("petSelect");
+        let petImgEl = document.getElementById("petImg");
+
+        petSelectEl.addEventListener("change", function () {
+            let selectedPet = petSelectEl.value;
+            petImgEl.src = petsImageUrls[selectedPet];
+        });
+    </script>
+
+</body>
+
+</html>
